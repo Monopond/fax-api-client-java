@@ -1,108 +1,106 @@
-
-//prod
 import com.monopond.api.fax.soap.v2.ApiServiceStub;
 import com.monopond.api.fax.soap.v2.ApiServiceStub.*;
-
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axis2.databinding.ADBBean;
 
+/** Print a SOAP request body locally. No client or credentials are needed. */
 public class Client {
+    private static final String BROADCAST_REF = "broadcast-ref-1";
 
     public static void main(String[] args) throws Exception {
-
-        // Preview the request body locally. Only the individual sample methods below call the service.
-        System.out.println(statusRequest().getOMElement(null, OMAbstractFactory.getOMFactory()));
+        System.out.println(preview(args.length == 0 ? "FaxStatus" : args[0]));
     }
 
-    public static void resumeFaxSample (ApiServiceStub apiServiceStub, String username, String password) throws Exception{
-        //create a new resumeFax request.
-        ResumeFaxRequest resumeFaxRequest = new ResumeFaxRequest();
-        resumeFaxRequest.setBroadcastRef("broadcast-ref-1");
-
-        //add the resumeFaxRequest to the resumeFaxRequest wrapper.
-        ResumeFaxRequestE resumeFaxRequestE = new ResumeFaxRequestE();
-        resumeFaxRequestE.setResumeFaxRequest(resumeFaxRequest);
-
-        //call the resumeFax method.
-        ResumeFaxResponseE resumeFaxResponseE = apiServiceStub.resumeFax(username, password, resumeFaxRequestE);
-    }
-
-    public static void pauseFaxSample(ApiServiceStub apiServiceStub, String username, String password) throws Exception{
-        //create a new pauseFax request.
-        PauseFaxRequest pauseFaxRequest = new PauseFaxRequest();
-        pauseFaxRequest.setBroadcastRef("broadcast-ref-1");
-
-        //add the pauseFaxRequest to the PauseFaxRequest wrapper.
-        PauseFaxRequestE pauseFaxRequestE = new PauseFaxRequestE();
-        pauseFaxRequestE.setPauseFaxRequest(pauseFaxRequest);
-
-        //call the pauseFax method.
-        PauseFaxResponseE pauseFaxResponseE = apiServiceStub.pauseFax(username, password, pauseFaxRequestE);
-    }
-
-    public static void stopFaxSample(ApiServiceStub apiServiceStub, String username, String password) throws Exception{
-        //create a new stopFax request.
-        StopFaxRequest stopFaxRequest = new StopFaxRequest();
-        stopFaxRequest.setBroadcastRef("broadcast-ref-1");
-
-        //add the stopFaxRequest to the StopFaxRequest wrapper.
-        StopFaxRequestE stopFaxRequestE = new StopFaxRequestE();
-        stopFaxRequestE.setStopFaxRequest(stopFaxRequest);
-
-        //call the stopFax method.
-        StopFaxResponseE stopFaxResponse = apiServiceStub.stopFax(username, password,stopFaxRequestE);
-    }
-
-    public static void faxStatusSample(ApiServiceStub apiServiceStub, String username, String password) throws Exception {
-        apiServiceStub.faxStatus(username, password, statusRequest());
+    static String preview(String operation) throws Exception {
+        ADBBean request = switch (operation) {
+            case "FaxStatus" -> statusRequest();
+            case "SendFax" -> sendRequest();
+            case "PauseFax" -> pauseRequest();
+            case "ResumeFax" -> resumeRequest();
+            case "StopFax" -> stopRequest();
+            default -> throw new IllegalArgumentException(
+                    "Choose FaxStatus, SendFax, PauseFax, ResumeFax or StopFax");
+        };
+        return request.getOMElement(null, OMAbstractFactory.getOMFactory()).toString();
     }
 
     static FaxStatusRequestE statusRequest() {
-        //create a new faxStatus request.
-        FaxStatusRequest faxStatusRequest = new FaxStatusRequest();
-        faxStatusRequest.setBroadcastRef("broadcast-ref-1");
-        faxStatusRequest.setVerbosity(FaxStatusLevel.brief);
-
-        //add the faxStatusRequest to faxStatusRequest wrapper.
-        FaxStatusRequestE faxStatusRequestE = new FaxStatusRequestE();
-        faxStatusRequestE.setFaxStatusRequest(faxStatusRequest);
-
-        return faxStatusRequestE;
-    }
-
-    public static void sendFaxSample(ApiServiceStub apiServiceStub, String username, String password) throws Exception {
-        apiServiceStub.sendFax(username, password, sendRequest());
+        var request = new FaxStatusRequest();
+        request.setBroadcastRef(BROADCAST_REF);
+        request.setVerbosity(FaxStatusLevel.brief);
+        var body = new FaxStatusRequestE();
+        body.setFaxStatusRequest(request);
+        return body;
     }
 
     static SendFaxRequestE sendRequest() {
-        //create a new faxDocument.
-        ApiFaxDocument apiFaxDocument = new ApiFaxDocument();
-        apiFaxDocument.setFileData("VGhpcyBpcyBhIGZheA==");
-        apiFaxDocument.setFileName("test.txt");
+        var document = new ApiFaxDocument();
+        document.setFileName("example.txt");
+        document.setFileData(Base64.getEncoder().encodeToString("Example fax".getBytes(StandardCharsets.UTF_8)));
+        var documents = new Documents_type0();
+        documents.addDocument(document);
 
-        //add the faxDoument to documentType wrapper.
-        Documents_type0 documentsType0 = new Documents_type0();
-        documentsType0.addDocument(apiFaxDocument);
+        var message = new ApiFaxMessage();
+        message.setMessageRef("example-1");
+        message.setSendTo("REPLACE_WITH_AUTHORIZED_DESTINATION");
+        message.setSendFrom("Example");
+        message.setResolution(FaxResolution.normal);
+        message.setDocuments(documents);
+        var messages = new FaxMessages_type1();
+        messages.addFaxMessage(message);
 
-        //create a new fax message.
-        ApiFaxMessage apiFaxMessage = new ApiFaxMessage();
-        apiFaxMessage.setMessageRef("test-1-1-1");
-        apiFaxMessage.setSendTo("REPLACE_WITH_AUTHORIZED_DESTINATION");
-        apiFaxMessage.setSendFrom("Test Fax");
-        apiFaxMessage.setResolution(FaxResolution.normal);
-        apiFaxMessage.setDocuments(documentsType0);
+        var request = new SendFaxRequest();
+        request.setBroadcastRef(BROADCAST_REF);
+        request.setFaxMessages(messages);
+        var body = new SendFaxRequestE();
+        body.setSendFaxRequest(request);
+        return body;
+    }
 
-        //add the fax message to faxMessageType wrapper.
-        FaxMessages_type1 faxMessagesType1 = new FaxMessages_type1();
-        faxMessagesType1.addFaxMessage(apiFaxMessage);
+    static PauseFaxRequestE pauseRequest() {
+        var request = new PauseFaxRequest();
+        request.setBroadcastRef(BROADCAST_REF);
+        var body = new PauseFaxRequestE();
+        body.setPauseFaxRequest(request);
+        return body;
+    }
 
-        //create a new sendFaxRequest.
-        SendFaxRequest sendFaxRequest = new SendFaxRequest();
-        sendFaxRequest.setFaxMessages(faxMessagesType1);
+    static ResumeFaxRequestE resumeRequest() {
+        var request = new ResumeFaxRequest();
+        request.setBroadcastRef(BROADCAST_REF);
+        var body = new ResumeFaxRequestE();
+        body.setResumeFaxRequest(request);
+        return body;
+    }
 
-        //add the sendFaxRequest to the sendFaxRequest wrapper.
-        SendFaxRequestE sendFaxRequestE = new SendFaxRequestE();
-        sendFaxRequestE.setSendFaxRequest(sendFaxRequest);
+    static StopFaxRequestE stopRequest() {
+        var request = new StopFaxRequest();
+        request.setBroadcastRef(BROADCAST_REF);
+        var body = new StopFaxRequestE();
+        body.setStopFaxRequest(request);
+        return body;
+    }
 
-        return sendFaxRequestE;
+    // These helpers invoke the supplied client. The preview command never calls them.
+    public static void sendFaxSample(ApiServiceStub client, String username, String password) throws Exception {
+        client.sendFax(username, password, sendRequest());
+    }
+
+    public static void faxStatusSample(ApiServiceStub client, String username, String password) throws Exception {
+        client.faxStatus(username, password, statusRequest());
+    }
+
+    public static void pauseFaxSample(ApiServiceStub client, String username, String password) throws Exception {
+        client.pauseFax(username, password, pauseRequest());
+    }
+
+    public static void resumeFaxSample(ApiServiceStub client, String username, String password) throws Exception {
+        client.resumeFax(username, password, resumeRequest());
+    }
+
+    public static void stopFaxSample(ApiServiceStub client, String username, String password) throws Exception {
+        client.stopFax(username, password, stopRequest());
     }
 }

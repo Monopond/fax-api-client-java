@@ -12,11 +12,10 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamSource;
 import javax.xml.validation.SchemaFactory;
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axis2.databinding.ADBBean;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ApiServiceStubTest {
     private static final String NAMESPACE = "https://api.monopond.com/fax/soap/v2.1";
@@ -31,10 +30,17 @@ class ApiServiceStubTest {
         var schema = SchemaFactory.newInstance("http://www.w3.org/2001/XMLSchema")
                 .newSchema(new DOMSource(wsdl.getElementsByTagNameNS(
                         "http://www.w3.org/2001/XMLSchema", "schema").item(0)));
-        for (var request : new ADBBean[] {Client.statusRequest(), Client.sendRequest()}) {
-            var body = request.getOMElement(null, OMAbstractFactory.getOMFactory()).toString();
+        for (String operation : new String[] {"FaxStatus", "SendFax", "PauseFax", "ResumeFax", "StopFax"}) {
+            var body = Client.preview(operation);
+            var root = DocumentBuilderFactory.newNSInstance().newDocumentBuilder()
+                    .parse(new ByteArrayInputStream(body.getBytes(StandardCharsets.UTF_8))).getDocumentElement();
+            assertEquals(operation + "Request", root.getLocalName());
+            if (!operation.equals("SendFax")) {
+                assertEquals("broadcast-ref-1", root.getElementsByTagName("BroadcastRef").item(0).getTextContent());
+            }
             schema.newValidator().validate(new StreamSource(new StringReader(body)));
         }
+        assertThrows(IllegalArgumentException.class, () -> Client.preview("Invalid"));
     }
 
     @Test
