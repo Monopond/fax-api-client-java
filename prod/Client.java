@@ -9,19 +9,8 @@ public class Client {
 
     public static void main(String[] args) throws Exception {
 
-        //create a new apiServiceStub.
-        ApiServiceStub apiServiceStub = new ApiServiceStub();
-
-        //TODO: change user credentials
-        String username = "username";
-        String password = "password";
-
-        //examples
-        sendFaxSample(apiServiceStub, username, password);
-        faxStatusSample(apiServiceStub, username, password);
-        stopFaxSample(apiServiceStub, username, password);
-        pauseFaxSample(apiServiceStub, username, password);
-        resumeFaxSample(apiServiceStub, username, password);
+        // Preview the request body locally. Only the individual sample methods below call the service.
+        System.out.println(statusRequest().getOMElement(null, OMAbstractFactory.getOMFactory()));
     }
 
     public static void resumeFaxSample (ApiServiceStub apiServiceStub, String username, String password) throws Exception{
@@ -63,7 +52,11 @@ public class Client {
         StopFaxResponseE stopFaxResponse = apiServiceStub.stopFax(username, password,stopFaxRequestE);
     }
 
-    public static void faxStatusSample(ApiServiceStub apiServiceStub, String username, String password) throws Exception{
+    public static void faxStatusSample(ApiServiceStub apiServiceStub, String username, String password) throws Exception {
+        apiServiceStub.faxStatus(username, password, statusRequest());
+    }
+
+    static FaxStatusRequestE statusRequest() {
         //create a new faxStatus request.
         FaxStatusRequest faxStatusRequest = new FaxStatusRequest();
         faxStatusRequest.setBroadcastRef("broadcast-ref-1");
@@ -73,11 +66,14 @@ public class Client {
         FaxStatusRequestE faxStatusRequestE = new FaxStatusRequestE();
         faxStatusRequestE.setFaxStatusRequest(faxStatusRequest);
 
-        //call the FaxStatus method.
-        FaxStatusResponseE faxStatusResponse = apiServiceStub.faxStatus(username, password, faxStatusRequestE);
+        return faxStatusRequestE;
     }
 
     public static void sendFaxSample(ApiServiceStub apiServiceStub, String username, String password) throws Exception {
+        apiServiceStub.sendFax(username, password, sendRequest());
+    }
+
+    static SendFaxRequestE sendRequest() {
         //create a new faxDocument.
         ApiFaxDocument apiFaxDocument = new ApiFaxDocument();
         apiFaxDocument.setFileData("VGhpcyBpcyBhIGZheA==");
@@ -90,7 +86,7 @@ public class Client {
         //create a new fax message.
         ApiFaxMessage apiFaxMessage = new ApiFaxMessage();
         apiFaxMessage.setMessageRef("test-1-1-1");
-        apiFaxMessage.setSendTo("6011111111");
+        apiFaxMessage.setSendTo("REPLACE_WITH_AUTHORIZED_DESTINATION");
         apiFaxMessage.setSendFrom("Test Fax");
         apiFaxMessage.setResolution(FaxResolution.normal);
         apiFaxMessage.setDocuments(documentsType0);
@@ -107,8 +103,6 @@ public class Client {
         SendFaxRequestE sendFaxRequestE = new SendFaxRequestE();
         sendFaxRequestE.setSendFaxRequest(sendFaxRequest);
 
-        //call the sendFax method.
-        SendFaxResponseE sendFaxResponse = apiServiceStub.sendFax(username, password, sendFaxRequestE);
-        System.out.println(sendFaxResponse.getOMElement(null, OMAbstractFactory.getOMFactory()).toStringWithConsume());
+        return sendFaxRequestE;
     }
 }

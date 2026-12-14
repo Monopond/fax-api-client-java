@@ -18,11 +18,16 @@ import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
-import org.apache.axis2.transport.http.HTTPConstants;
+import org.apache.axis2.kernel.http.HTTPConstants;
 
 import javax.xml.namespace.QName;
 
 public class ApiServiceStub extends org.apache.axis2.client.Stub {
+    public static final String PRODUCTION_ENDPOINT = "https://faxapi.monopond.com/api/fax/v2.1";
+    private static final String NAMESPACE = "https://api.monopond.com/fax/soap/v2.1";
+    // An unquoted empty string lets Axis2 substitute a generated urn: action.
+    private static final String SOAP_ACTION = "\"\"";
+
     protected org.apache.axis2.description.AxisOperation[] _operations;
 
     //hashmaps to keep the fault mapping
@@ -56,7 +61,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         __operation = new org.apache.axis2.description.OutInAxisOperation();
 
 
-        __operation.setName(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "pauseFax"));
+        __operation.setName(new javax.xml.namespace.QName(NAMESPACE, "pauseFax"));
         _service.addOperation(__operation);
 
 
@@ -66,7 +71,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         __operation = new org.apache.axis2.description.OutInAxisOperation();
 
 
-        __operation.setName(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "resumeFax"));
+        __operation.setName(new javax.xml.namespace.QName(NAMESPACE, "resumeFax"));
         _service.addOperation(__operation);
 
 
@@ -76,7 +81,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         __operation = new org.apache.axis2.description.OutInAxisOperation();
 
 
-        __operation.setName(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "faxStatus"));
+        __operation.setName(new javax.xml.namespace.QName(NAMESPACE, "faxStatus"));
         _service.addOperation(__operation);
 
 
@@ -86,7 +91,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         __operation = new org.apache.axis2.description.OutInAxisOperation();
 
 
-        __operation.setName(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "stopFax"));
+        __operation.setName(new javax.xml.namespace.QName(NAMESPACE, "stopFax"));
         _service.addOperation(__operation);
 
 
@@ -96,7 +101,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         __operation = new org.apache.axis2.description.OutInAxisOperation();
 
 
-        __operation.setName(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "sendFax"));
+        __operation.setName(new javax.xml.namespace.QName(NAMESPACE, "sendFax"));
         _service.addOperation(__operation);
 
 
@@ -108,69 +113,69 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
     //populates the faults
     private void populateFaults() {
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "PauseFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "PauseFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "PauseFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "PauseFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "PauseFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "PauseFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "PauseFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "PauseFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "PauseFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "PauseFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "PauseFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "PauseFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "PauseFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "PauseFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "PauseFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "PauseFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "PauseFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "PauseFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "ResumeFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "FaxStatus"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "StopFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "StopFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "StopFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "StopFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "StopFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "StopFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "StopFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "StopFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "StopFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "StopFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "StopFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "StopFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "StopFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "StopFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "StopFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "StopFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "StopFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "StopFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "SendFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "SendFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException"), "SendFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "SendFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "SendFax"), "com.monopond.api.fax.soap.v2.InternalServerExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InternalServerException"), "SendFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InternalServerException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "DocumentContentTypeNotFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.DocumentContentTypeNotFoundExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "DocumentContentTypeNotFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.DocumentContentTypeNotFoundExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "DocumentContentTypeNotFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$DocumentContentTypeNotFoundException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "DocumentContentTypeNotFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.DocumentContentTypeNotFoundExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "DocumentContentTypeNotFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.DocumentContentTypeNotFoundExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "DocumentContentTypeNotFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$DocumentContentTypeNotFoundException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.NoMessagesFoundExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException"), "SendFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$NoMessagesFoundException");
 
-        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "SendFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "SendFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
-        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException"), "SendFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
+        faultExceptionNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "SendFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultExceptionClassNameMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "SendFax"), "com.monopond.api.fax.soap.v2.InvalidArgumentsExceptionException");
+        faultMessageMap.put(new org.apache.axis2.client.FaultMapKey(new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException"), "SendFax"), "com.monopond.api.fax.soap.v2.ApiServiceStub$InvalidArgumentsException");
 
 
     }
@@ -211,7 +216,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
      */
     public ApiServiceStub(org.apache.axis2.context.ConfigurationContext configurationContext) throws org.apache.axis2.AxisFault {
 
-        this(configurationContext, "https://api.monopond.com/fax/soap/v2/");
+        this(configurationContext, PRODUCTION_ENDPOINT);
 
     }
 
@@ -220,7 +225,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
      */
     public ApiServiceStub() throws org.apache.axis2.AxisFault {
 
-        this("https://api.monopond.com/fax/soap/v2/");
+        this(PRODUCTION_ENDPOINT);
 
     }
 
@@ -261,7 +266,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         org.apache.axis2.context.MessageContext _messageContext = null;
         try {
             org.apache.axis2.client.OperationClient _operationClient = _serviceClient.createClient(_operations[0].getName());
-            _operationClient.getOptions().setAction("https://api.monopond.com/fax/soap/v2/Api/PauseFax");
+            _operationClient.getOptions().setAction(SOAP_ACTION);
             _operationClient.getOptions().setExceptionToBeThrownOnSOAPFault(true);
             _operationClient.getOptions().setProperty(HTTPConstants.CHUNKED, false);
 
@@ -278,16 +283,12 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             env = toEnvelope(getFactory(_operationClient.getOptions().getSoapVersionURI()),
                     pauseFaxRequest,
-                    optimizeContent(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
-                            "pauseFax")), new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
+                    optimizeContent(new javax.xml.namespace.QName(NAMESPACE,
+                            "pauseFax")), new javax.xml.namespace.QName(NAMESPACE,
                     "pauseFax"));
 
-            //adding wsse security to the header
-            OMNamespace soapenv = env.findNamespaceURI("soapenv");
-            OMElement omSecurityElement = createSecurityElement(username, password, soapenv);
-            _serviceClient.addHeader(omSecurityElement);
-
-            //adding SOAP soap_headers
+            // Attach credentials only to this envelope. ServiceClient retains headers.
+            env.getHeader().addChild(createSecurityElement(username, password, env.getNamespace()));
             _serviceClient.addHeadersToEnvelope(env);
             // set the message context with that soap envelope
             _messageContext.setEnvelope(env);
@@ -437,7 +438,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         org.apache.axis2.context.MessageContext _messageContext = null;
         try {
             org.apache.axis2.client.OperationClient _operationClient = _serviceClient.createClient(_operations[1].getName());
-            _operationClient.getOptions().setAction("https://api.monopond.com/fax/soap/v2/Api/ResumeFax");
+            _operationClient.getOptions().setAction(SOAP_ACTION);
             _operationClient.getOptions().setExceptionToBeThrownOnSOAPFault(true);
             _operationClient.getOptions().setProperty(HTTPConstants.CHUNKED, false);
 
@@ -454,16 +455,12 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             env = toEnvelope(getFactory(_operationClient.getOptions().getSoapVersionURI()),
                     resumeFaxRequest,
-                    optimizeContent(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
-                            "resumeFax")), new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
+                    optimizeContent(new javax.xml.namespace.QName(NAMESPACE,
+                            "resumeFax")), new javax.xml.namespace.QName(NAMESPACE,
                     "resumeFax"));
 
-            //adding wsse security to the header
-            OMNamespace soapenv = env.findNamespaceURI("soapenv");
-            OMElement omSecurityElement = createSecurityElement(username, password, soapenv);
-            _serviceClient.addHeader(omSecurityElement);
-
-            //adding SOAP soap_headers
+            // Attach credentials only to this envelope. ServiceClient retains headers.
+            env.getHeader().addChild(createSecurityElement(username, password, env.getNamespace()));
             _serviceClient.addHeadersToEnvelope(env);
             // set the message context with that soap envelope
             _messageContext.setEnvelope(env);
@@ -582,7 +579,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         org.apache.axis2.context.MessageContext _messageContext = null;
         try {
             org.apache.axis2.client.OperationClient _operationClient = _serviceClient.createClient(_operations[2].getName());
-            _operationClient.getOptions().setAction("https://api.monopond.com/fax/soap/v2/Api/FaxStatus");
+            _operationClient.getOptions().setAction(SOAP_ACTION);
             _operationClient.getOptions().setExceptionToBeThrownOnSOAPFault(true);
             _operationClient.getOptions().setProperty(HTTPConstants.CHUNKED, false);
 
@@ -599,16 +596,12 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             env = toEnvelope(getFactory(_operationClient.getOptions().getSoapVersionURI()),
                     faxStatusRequest,
-                    optimizeContent(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
-                            "faxStatus")), new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
+                    optimizeContent(new javax.xml.namespace.QName(NAMESPACE,
+                            "faxStatus")), new javax.xml.namespace.QName(NAMESPACE,
                     "faxStatus"));
 
-            //adding wsse security to the header
-            OMNamespace soapenv = env.findNamespaceURI("soapenv");
-            OMElement omSecurityElement = createSecurityElement(username, password, soapenv);
-            _serviceClient.addHeader(omSecurityElement);
-
-            //adding SOAP soap_headers
+            // Attach credentials only to this envelope. ServiceClient retains headers.
+            env.getHeader().addChild(createSecurityElement(username, password, env.getNamespace()));
             _serviceClient.addHeadersToEnvelope(env);
             // set the message context with that soap envelope
             _messageContext.setEnvelope(env);
@@ -727,7 +720,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         org.apache.axis2.context.MessageContext _messageContext = null;
         try {
             org.apache.axis2.client.OperationClient _operationClient = _serviceClient.createClient(_operations[3].getName());
-            _operationClient.getOptions().setAction("https://api.monopond.com/fax/soap/v2/Api/StopFax");
+            _operationClient.getOptions().setAction(SOAP_ACTION);
             _operationClient.getOptions().setExceptionToBeThrownOnSOAPFault(true);
             _operationClient.getOptions().setProperty(HTTPConstants.CHUNKED, false);
 
@@ -744,16 +737,12 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             env = toEnvelope(getFactory(_operationClient.getOptions().getSoapVersionURI()),
                     stopFaxRequest,
-                    optimizeContent(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
-                            "stopFax")), new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
+                    optimizeContent(new javax.xml.namespace.QName(NAMESPACE,
+                            "stopFax")), new javax.xml.namespace.QName(NAMESPACE,
                     "stopFax"));
 
-            //adding wsse security to the header
-            OMNamespace soapenv = env.findNamespaceURI("soapenv");
-            OMElement omSecurityElement = createSecurityElement(username, password, soapenv);
-            _serviceClient.addHeader(omSecurityElement);
-
-            //adding SOAP soap_headers
+            // Attach credentials only to this envelope. ServiceClient retains headers.
+            env.getHeader().addChild(createSecurityElement(username, password, env.getNamespace()));
             _serviceClient.addHeadersToEnvelope(env);
             // set the message context with that soap envelope
             _messageContext.setEnvelope(env);
@@ -875,7 +864,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         org.apache.axis2.context.MessageContext _messageContext = null;
         try {
             org.apache.axis2.client.OperationClient _operationClient = _serviceClient.createClient(_operations[4].getName());
-            _operationClient.getOptions().setAction("https://api.monopond.com/fax/soap/v2/Api/SendFax");
+            _operationClient.getOptions().setAction(SOAP_ACTION);
             _operationClient.getOptions().setExceptionToBeThrownOnSOAPFault(true);
             _operationClient.getOptions().setProperty(HTTPConstants.CHUNKED, false);
 
@@ -892,16 +881,12 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             env = toEnvelope(getFactory(_operationClient.getOptions().getSoapVersionURI()),
                     sendFaxRequest,
-                    optimizeContent(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
-                            "sendFax")), new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2",
+                    optimizeContent(new javax.xml.namespace.QName(NAMESPACE,
+                            "sendFax")), new javax.xml.namespace.QName(NAMESPACE,
                     "sendFax"));
 
-            //adding wsse security to the header
-            OMNamespace soapenv = env.findNamespaceURI("soapenv");
-            OMElement omSecurityElement = createSecurityElement(username, password, soapenv);
-            _serviceClient.addHeader(omSecurityElement);
-
-            //adding SOAP soap_headers
+            // Attach credentials only to this envelope. ServiceClient retains headers.
+            env.getHeader().addChild(createSecurityElement(username, password, env.getNamespace()));
             _serviceClient.addHeadersToEnvelope(env);
             // set the message context with that soap envelope
             _messageContext.setEnvelope(env);
@@ -1028,12 +1013,11 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         return false;
     }
 
-    //https://api.monopond.com/fax/soap/v2/
     public static class FaxStatusTotals
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = faxStatusTotals
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -1301,7 +1285,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":faxStatusTotals",
@@ -1384,7 +1368,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -1815,7 +1799,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = faxErrorAdapter
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -1923,7 +1907,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":faxErrorAdapter",
@@ -1961,7 +1945,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -2273,7 +2257,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = stopFaxRequest
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -2441,7 +2425,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":stopFaxRequest",
@@ -2515,7 +2499,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -2693,7 +2677,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "stopFaxRequest"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "stopFaxRequest"));
             if (localMessageRefTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "MessageRef"));
@@ -2888,7 +2872,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = apiResponse
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -2932,7 +2916,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":apiResponse",
@@ -2952,7 +2936,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -3220,7 +3204,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = resumeFaxResponse
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -3262,7 +3246,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":resumeFaxResponse",
@@ -3300,7 +3284,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -3478,7 +3462,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "resumeFaxResponse"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "resumeFaxResponse"));
             if (localFaxStatusTotalsTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "FaxStatusTotals"));
@@ -3646,7 +3630,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "FaxStatusRequest",
                 "ns1");
 
@@ -3713,7 +3697,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localFaxStatusRequest == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "FaxStatusRequest", xmlWriter);
 
                 // write the nil attribute
@@ -3727,7 +3711,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -3959,7 +3943,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "FaxStatusRequest").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "FaxStatusRequest").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -4000,7 +3984,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "StopFaxRequest",
                 "ns1");
 
@@ -4067,7 +4051,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localStopFaxRequest == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "StopFaxRequest", xmlWriter);
 
                 // write the nil attribute
@@ -4081,7 +4065,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -4313,7 +4297,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "StopFaxRequest").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "StopFaxRequest").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -4354,7 +4338,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = apiFaxMessageStatusResults
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -4696,7 +4680,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":apiFaxMessageStatusResults",
@@ -4792,7 +4776,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -5264,7 +5248,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "webFaultBean".equals(typeName)) {
 
                 return WebFaultBean.Factory.parse(reader);
@@ -5274,7 +5258,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxStatusResponse".equals(typeName)) {
 
                 return FaxStatusResponse.Factory.parse(reader);
@@ -5284,7 +5268,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxStatusTotals".equals(typeName)) {
 
                 return FaxStatusTotals.Factory.parse(reader);
@@ -5294,7 +5278,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "apiRequest".equals(typeName)) {
 
                 return ApiRequest.Factory.parse(reader);
@@ -5304,7 +5288,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "resumeFaxResponse".equals(typeName)) {
 
                 return ResumeFaxResponse.Factory.parse(reader);
@@ -5314,7 +5298,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxUserStatus".equals(typeName)) {
 
                 return FaxUserStatus.Factory.parse(reader);
@@ -5324,7 +5308,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxStatusLevel".equals(typeName)) {
 
                 return FaxStatusLevel.Factory.parse(reader);
@@ -5334,7 +5318,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "apiFaxMessageStatusDetails".equals(typeName)) {
 
                 return ApiFaxMessageStatusDetails.Factory.parse(reader);
@@ -5344,7 +5328,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "phoneNumber".equals(typeName)) {
 
                 return PhoneNumber.Factory.parse(reader);
@@ -5354,7 +5338,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "stopFaxResponse".equals(typeName)) {
 
                 return StopFaxResponse.Factory.parse(reader);
@@ -5364,7 +5348,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "pauseFaxRequest".equals(typeName)) {
 
                 return PauseFaxRequest.Factory.parse(reader);
@@ -5374,7 +5358,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "apiFaxMessageBlocklist".equals(typeName)) {
 
                 return ApiFaxMessageBlocklist.Factory.parse(reader);
@@ -5384,7 +5368,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "apiFaxMessageStatusResults".equals(typeName)) {
 
                 return ApiFaxMessageStatusResults.Factory.parse(reader);
@@ -5394,7 +5378,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "resumeFaxRequest".equals(typeName)) {
 
                 return ResumeFaxRequest.Factory.parse(reader);
@@ -5404,7 +5388,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxResolution".equals(typeName)) {
 
                 return FaxResolution.Factory.parse(reader);
@@ -5414,7 +5398,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "sendFaxResponse".equals(typeName)) {
 
                 return SendFaxResponse.Factory.parse(reader);
@@ -5424,7 +5408,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "sendFaxRequest".equals(typeName)) {
 
                 return SendFaxRequest.Factory.parse(reader);
@@ -5434,7 +5418,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxResultsTotals".equals(typeName)) {
 
                 return FaxResultsTotals.Factory.parse(reader);
@@ -5444,7 +5428,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "apiResponse".equals(typeName)) {
 
                 return ApiResponse.Factory.parse(reader);
@@ -5454,7 +5438,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "FaxResults_type0".equals(typeName)) {
 
                 return FaxResults_type0.Factory.parse(reader);
@@ -5464,7 +5448,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxStatusRequest".equals(typeName)) {
 
                 return FaxStatusRequest.Factory.parse(reader);
@@ -5474,7 +5458,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "apiFaxMessageStatus".equals(typeName)) {
 
                 return ApiFaxMessageStatus.Factory.parse(reader);
@@ -5484,7 +5468,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "pauseFaxResponse".equals(typeName)) {
 
                 return PauseFaxResponse.Factory.parse(reader);
@@ -5494,7 +5478,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "apiFaxMessage".equals(typeName)) {
 
                 return ApiFaxMessage.Factory.parse(reader);
@@ -5504,7 +5488,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxErrorAdapter".equals(typeName)) {
 
                 return FaxErrorAdapter.Factory.parse(reader);
@@ -5514,7 +5498,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "faxResult".equals(typeName)) {
 
                 return FaxResult.Factory.parse(reader);
@@ -5524,7 +5508,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "Documents_type1".equals(typeName)) {
 
                 return Documents_type1.Factory.parse(reader);
@@ -5534,7 +5518,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "stopFaxRequest".equals(typeName)) {
 
                 return StopFaxRequest.Factory.parse(reader);
@@ -5544,7 +5528,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "FaxMessages_type0".equals(typeName)) {
 
                 return FaxMessages_type0.Factory.parse(reader);
@@ -5554,7 +5538,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "apiFaxDocument".equals(typeName)) {
 
                 return ApiFaxDocument.Factory.parse(reader);
@@ -5564,7 +5548,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "Documents_type0".equals(typeName)) {
 
                 return Documents_type0.Factory.parse(reader);
@@ -5574,7 +5558,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             if (
-                    "https://api.monopond.com/fax/soap/v2".equals(namespaceURI) &&
+                    NAMESPACE.equals(namespaceURI) &&
                             "FaxMessages_type1".equals(typeName)) {
 
                 return FaxMessages_type1.Factory.parse(reader);
@@ -5592,7 +5576,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "InternalServerException",
                 "ns1");
 
@@ -5659,7 +5643,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localInternalServerException == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "InternalServerException", xmlWriter);
 
                 // write the nil attribute
@@ -5673,7 +5657,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -5905,7 +5889,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InternalServerException").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "InternalServerException").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -5946,7 +5930,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = faxStatusRequest
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -6156,7 +6140,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":faxStatusRequest",
@@ -6237,7 +6221,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -6415,7 +6399,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "faxStatusRequest"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "faxStatusRequest"));
             if (localMessageRefTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "MessageRef"));
@@ -6635,7 +6619,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = resumeFaxRequest
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -6803,7 +6787,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":resumeFaxRequest",
@@ -6877,7 +6861,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -7055,7 +7039,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "resumeFaxRequest"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "resumeFaxRequest"));
             if (localMessageRefTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "MessageRef"));
@@ -7250,7 +7234,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "FaxDetails",
                 "ns1");
 
@@ -7325,7 +7309,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -7539,7 +7523,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "FaxDetails").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "FaxDetails").equals(reader.getName())) {
 
                                 object.setFaxDetails(ApiFaxMessageStatusDetails.Factory.parse(reader));
 
@@ -7573,7 +7557,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = faxStatusResponse
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -7741,7 +7725,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":faxStatusResponse",
@@ -7779,7 +7763,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -7957,7 +7941,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "faxStatusResponse"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "faxStatusResponse"));
             if (localFaxStatusTotalsTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "FaxStatusTotals"));
@@ -8125,7 +8109,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "SendFaxResponse",
                 "ns1");
 
@@ -8192,7 +8176,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localSendFaxResponse == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "SendFaxResponse", xmlWriter);
 
                 // write the nil attribute
@@ -8206,7 +8190,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -8438,7 +8422,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "SendFaxResponse").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "SendFaxResponse").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -8479,7 +8463,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "InvalidArgumentsException",
                 "ns1");
 
@@ -8546,7 +8530,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localInvalidArgumentsException == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "InvalidArgumentsException", xmlWriter);
 
                 // write the nil attribute
@@ -8560,7 +8544,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -8792,7 +8776,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "InvalidArgumentsException").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "InvalidArgumentsException").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -8833,7 +8817,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "ResumeFaxRequest",
                 "ns1");
 
@@ -8900,7 +8884,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localResumeFaxRequest == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "ResumeFaxRequest", xmlWriter);
 
                 // write the nil attribute
@@ -8914,7 +8898,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -9146,7 +9130,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "ResumeFaxRequest").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "ResumeFaxRequest").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -9187,7 +9171,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = faxResultsTotals
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -9423,7 +9407,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":faxResultsTotals",
@@ -9497,7 +9481,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -9905,7 +9889,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = Documents_type1
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -10026,7 +10010,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":Documents_type1",
@@ -10064,7 +10048,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -10401,7 +10385,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = FaxMessages_type0
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -10522,7 +10506,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":FaxMessages_type0",
@@ -10560,7 +10544,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -10897,7 +10881,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = Documents_type0
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -11018,7 +11002,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":Documents_type0",
@@ -11056,7 +11040,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -11393,7 +11377,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = FaxMessages_type1
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -11503,7 +11487,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":FaxMessages_type1",
@@ -11541,7 +11525,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -11878,7 +11862,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "FaxStatusResponse",
                 "ns1");
 
@@ -11953,7 +11937,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -12167,7 +12151,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "FaxStatusResponse").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "FaxStatusResponse").equals(reader.getName())) {
 
                                 object.setFaxStatusResponse(FaxStatusResponse.Factory.parse(reader));
 
@@ -12201,7 +12185,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "phoneNumber",
                 "ns1");
 
@@ -12281,7 +12265,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             // add the type details if this is used in a simple type
             if (serializeType) {
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":phoneNumber",
@@ -12309,7 +12293,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -12594,7 +12578,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = stopFaxResponse
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -12636,7 +12620,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":stopFaxResponse",
@@ -12674,7 +12658,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -12852,7 +12836,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "stopFaxResponse"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "stopFaxResponse"));
             if (localFaxStatusTotalsTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "FaxStatusTotals"));
@@ -13020,7 +13004,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "NoMessagesFoundException",
                 "ns1");
 
@@ -13087,7 +13071,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localNoMessagesFoundException == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "NoMessagesFoundException", xmlWriter);
 
                 // write the nil attribute
@@ -13101,7 +13085,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -13333,7 +13317,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "NoMessagesFoundException").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "NoMessagesFoundException").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -13374,7 +13358,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = apiFaxMessage
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -13822,7 +13806,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":apiFaxMessage",
@@ -13983,7 +13967,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -14562,7 +14546,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "SendFaxRequest",
                 "ns1");
 
@@ -14629,7 +14613,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localSendFaxRequest == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "SendFaxRequest", xmlWriter);
 
                 // write the nil attribute
@@ -14643,7 +14627,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -14875,7 +14859,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "SendFaxRequest").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "SendFaxRequest").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -14916,7 +14900,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "FaxMessage",
                 "ns1");
 
@@ -14982,14 +14966,14 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             //We can safely assume an element has only one type associated with it
 
-            java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+            java.lang.String namespace = NAMESPACE;
             java.lang.String _localName = "FaxMessage";
 
             writeStartElement(null, namespace, _localName, xmlWriter);
 
             // add the type details if this is used in a simple type
             if (serializeType) {
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":FaxMessage",
@@ -15018,7 +15002,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -15255,7 +15239,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "FaxMessage").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "FaxMessage").equals(reader.getName())) {
 
                                 object.setFaxMessage(org.apache.axis2.databinding.utils.ConverterUtil.getAnyTypeObject(reader,
                                         ExtensionMapper.class));
@@ -15290,7 +15274,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "DocumentContentTypeNotFoundException",
                 "ns1");
 
@@ -15357,7 +15341,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localDocumentContentTypeNotFoundException == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "DocumentContentTypeNotFoundException", xmlWriter);
 
                 // write the nil attribute
@@ -15371,7 +15355,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -15603,7 +15587,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "DocumentContentTypeNotFoundException").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "DocumentContentTypeNotFoundException").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -15644,7 +15628,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "faxResolution",
                 "ns1");
 
@@ -15740,7 +15724,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             // add the type details if this is used in a simple type
             if (serializeType) {
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":faxResolution",
@@ -15768,7 +15752,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -16070,7 +16054,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "faxResult",
                 "ns1");
 
@@ -16172,7 +16156,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             // add the type details if this is used in a simple type
             if (serializeType) {
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":faxResult",
@@ -16200,7 +16184,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -16502,7 +16486,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = apiFaxMessageBlocklist
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -16642,7 +16626,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":apiFaxMessageBlocklist",
@@ -16689,7 +16673,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -17022,7 +17006,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = apiFaxDocument
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -17160,7 +17144,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":apiFaxDocument",
@@ -17229,7 +17213,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -17597,7 +17581,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = sendFaxResponse
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -17639,7 +17623,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":sendFaxResponse",
@@ -17677,7 +17661,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -17855,7 +17839,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "sendFaxResponse"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "sendFaxResponse"));
             if (localFaxStatusTotalsTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "FaxStatusTotals"));
@@ -18023,7 +18007,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "faxUserStatus",
                 "ns1");
 
@@ -18173,7 +18157,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             // add the type details if this is used in a simple type
             if (serializeType) {
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":faxUserStatus",
@@ -18201,7 +18185,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -18503,7 +18487,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = sendFaxRequest
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -19013,7 +18997,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":sendFaxRequest",
@@ -19181,7 +19165,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -19359,7 +19343,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "sendFaxRequest"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "sendFaxRequest"));
             if (localBroadcastRefTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "BroadcastRef"));
@@ -19788,7 +19772,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = pauseFaxRequest
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -19956,7 +19940,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":pauseFaxRequest",
@@ -20030,7 +20014,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -20208,7 +20192,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "pauseFaxRequest"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "pauseFaxRequest"));
             if (localMessageRefTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "MessageRef"));
@@ -20403,7 +20387,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "PauseFaxResponse",
                 "ns1");
 
@@ -20470,7 +20454,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localPauseFaxResponse == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "PauseFaxResponse", xmlWriter);
 
                 // write the nil attribute
@@ -20484,7 +20468,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -20716,7 +20700,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "PauseFaxResponse").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "PauseFaxResponse").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -20757,7 +20741,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "faxStatusLevel",
                 "ns1");
 
@@ -20871,7 +20855,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
             // add the type details if this is used in a simple type
             if (serializeType) {
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":faxStatusLevel",
@@ -20899,7 +20883,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -21201,7 +21185,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = apiFaxMessageStatusDetails
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -21405,7 +21389,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":apiFaxMessageStatusDetails",
@@ -21468,7 +21452,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -21847,7 +21831,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "FaxStatusTotals",
                 "ns1");
 
@@ -21922,7 +21906,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -22136,7 +22120,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "FaxStatusTotals").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "FaxStatusTotals").equals(reader.getName())) {
 
                                 object.setFaxStatusTotals(FaxStatusTotals.Factory.parse(reader));
 
@@ -22170,7 +22154,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = FaxResults_type0
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -22291,7 +22275,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":FaxResults_type0",
@@ -22329,7 +22313,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -22666,7 +22650,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = webFaultBean
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -22752,7 +22736,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":webFaultBean",
@@ -22790,7 +22774,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -23092,7 +23076,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "FaxResultsTotals",
                 "ns1");
 
@@ -23167,7 +23151,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -23381,7 +23365,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "FaxResultsTotals").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "FaxResultsTotals").equals(reader.getName())) {
 
                                 object.setFaxResultsTotals(FaxResultsTotals.Factory.parse(reader));
 
@@ -23415,7 +23399,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = pauseFaxResponse
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -23457,7 +23441,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             writeStartElement(prefix, namespace, parentQName.getLocalPart(), xmlWriter);
 
 
-            java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+            java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
             if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                 writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                         namespacePrefix + ":pauseFaxResponse",
@@ -23495,7 +23479,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -23673,7 +23657,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
             attribList.add(new javax.xml.namespace.QName("http://www.w3.org/2001/XMLSchema-instance", "type"));
-            attribList.add(new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "pauseFaxResponse"));
+            attribList.add(new javax.xml.namespace.QName(NAMESPACE, "pauseFaxResponse"));
             if (localFaxStatusTotalsTracker) {
                 elementList.add(new javax.xml.namespace.QName("",
                         "FaxStatusTotals"));
@@ -23841,7 +23825,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "FaxResults",
                 "ns1");
 
@@ -23916,7 +23900,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -24130,7 +24114,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "FaxResults").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "FaxResults").equals(reader.getName())) {
 
                                 object.setFaxResults(ApiFaxMessageStatusResults.Factory.parse(reader));
 
@@ -24164,7 +24148,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "ResumeFaxResponse",
                 "ns1");
 
@@ -24231,7 +24215,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localResumeFaxResponse == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "ResumeFaxResponse", xmlWriter);
 
                 // write the nil attribute
@@ -24245,7 +24229,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -24477,7 +24461,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "ResumeFaxResponse").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "ResumeFaxResponse").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -24518,7 +24502,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "PauseFaxRequest",
                 "ns1");
 
@@ -24585,7 +24569,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localPauseFaxRequest == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "PauseFaxRequest", xmlWriter);
 
                 // write the nil attribute
@@ -24599,7 +24583,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -24831,7 +24815,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "PauseFaxRequest").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "PauseFaxRequest").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -24872,7 +24856,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = apiRequest
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -24916,7 +24900,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":apiRequest",
@@ -24936,7 +24920,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -25206,7 +25190,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "Blocklists",
                 "ns1");
 
@@ -25281,7 +25265,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -25495,7 +25479,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "Blocklists").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "Blocklists").equals(reader.getName())) {
 
                                 object.setBlocklists(ApiFaxMessageBlocklist.Factory.parse(reader));
 
@@ -25529,7 +25513,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
         /* This type was generated from the piece of schema that had
                 name = apiFaxMessageStatus
-                Namespace URI = https://api.monopond.com/fax/soap/v2
+                Namespace URI = https://api.monopond.com/fax/soap/v2.1
                 Namespace Prefix = ns1
                 */
 
@@ -25817,7 +25801,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             if (serializeType) {
 
 
-                java.lang.String namespacePrefix = registerPrefix(xmlWriter, "https://api.monopond.com/fax/soap/v2");
+                java.lang.String namespacePrefix = registerPrefix(xmlWriter, NAMESPACE);
                 if ((namespacePrefix != null) && (namespacePrefix.trim().length() > 0)) {
                     writeAttribute("xsi", "http://www.w3.org/2001/XMLSchema-instance", "type",
                             namespacePrefix + ":apiFaxMessageStatus",
@@ -25891,7 +25875,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -26315,7 +26299,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             implements org.apache.axis2.databinding.ADBBean {
 
         public static final javax.xml.namespace.QName MY_QNAME = new javax.xml.namespace.QName(
-                "https://api.monopond.com/fax/soap/v2",
+                NAMESPACE,
                 "StopFaxResponse",
                 "ns1");
 
@@ -26382,7 +26366,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             //We can safely assume an element has only one type associated with it
 
             if (localStopFaxResponse == null) {
-                java.lang.String namespace = "https://api.monopond.com/fax/soap/v2";
+                java.lang.String namespace = NAMESPACE;
                 writeStartElement(null, namespace, "StopFaxResponse", xmlWriter);
 
                 // write the nil attribute
@@ -26396,7 +26380,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
         }
 
         private static java.lang.String generatePrefix(java.lang.String namespace) {
-            if (namespace.equals("https://api.monopond.com/fax/soap/v2")) {
+            if (namespace.equals(NAMESPACE)) {
                 return "ns1";
             }
             return org.apache.axis2.databinding.utils.BeanUtil.getUniquePrefix();
@@ -26628,7 +26612,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
                     while (!reader.isEndElement()) {
                         if (reader.isStartElement()) {
 
-                            if (reader.isStartElement() && new javax.xml.namespace.QName("https://api.monopond.com/fax/soap/v2", "StopFaxResponse").equals(reader.getName())) {
+                            if (reader.isStartElement() && new javax.xml.namespace.QName(NAMESPACE, "StopFaxResponse").equals(reader.getName())) {
 
                                 nillableValue = reader.getAttributeValue("http://www.w3.org/2001/XMLSchema-instance", "nil");
                                 if ("true".equals(nillableValue) || "1".equals(nillableValue)) {
@@ -26871,7 +26855,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             org.apache.axiom.soap.SOAPEnvelope emptyEnvelope = factory.getDefaultEnvelope();
             emptyEnvelope.getBody().addChild(param.getOMElement(com.monopond.api.fax.soap.v2.ApiServiceStub.PauseFaxRequestE.MY_QNAME, factory));
             emptyEnvelope.declareNamespace("http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "wsse");
-            emptyEnvelope.declareNamespace("https://api.monopond.com/fax/soap/v2", "v2");
+            emptyEnvelope.declareNamespace(NAMESPACE, "v2");
 
             return emptyEnvelope;
         } catch (org.apache.axis2.databinding.ADBException e) {
@@ -26894,7 +26878,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             org.apache.axiom.soap.SOAPEnvelope emptyEnvelope = factory.getDefaultEnvelope();
             emptyEnvelope.getBody().addChild(param.getOMElement(com.monopond.api.fax.soap.v2.ApiServiceStub.ResumeFaxRequestE.MY_QNAME, factory));
             emptyEnvelope.declareNamespace("http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "wsse");
-            emptyEnvelope.declareNamespace("https://api.monopond.com/fax/soap/v2", "v2");
+            emptyEnvelope.declareNamespace(NAMESPACE, "v2");
 
             return emptyEnvelope;
         } catch (org.apache.axis2.databinding.ADBException e) {
@@ -26917,7 +26901,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             org.apache.axiom.soap.SOAPEnvelope emptyEnvelope = factory.getDefaultEnvelope();
             emptyEnvelope.getBody().addChild(param.getOMElement(com.monopond.api.fax.soap.v2.ApiServiceStub.FaxStatusRequestE.MY_QNAME, factory));
             emptyEnvelope.declareNamespace("http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "wsse");
-            emptyEnvelope.declareNamespace("https://api.monopond.com/fax/soap/v2", "v2");
+            emptyEnvelope.declareNamespace(NAMESPACE, "v2");
 
             return emptyEnvelope;
         } catch (org.apache.axis2.databinding.ADBException e) {
@@ -26940,7 +26924,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             org.apache.axiom.soap.SOAPEnvelope emptyEnvelope = factory.getDefaultEnvelope();
             emptyEnvelope.getBody().addChild(param.getOMElement(com.monopond.api.fax.soap.v2.ApiServiceStub.StopFaxRequestE.MY_QNAME, factory));
             emptyEnvelope.declareNamespace("http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "wsse");
-            emptyEnvelope.declareNamespace("https://api.monopond.com/fax/soap/v2", "v2");
+            emptyEnvelope.declareNamespace(NAMESPACE, "v2");
 
             return emptyEnvelope;
         } catch (org.apache.axis2.databinding.ADBException e) {
@@ -26963,7 +26947,7 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
             org.apache.axiom.soap.SOAPEnvelope emptyEnvelope = factory.getDefaultEnvelope();
             emptyEnvelope.getBody().addChild(param.getOMElement(com.monopond.api.fax.soap.v2.ApiServiceStub.SendFaxRequestE.MY_QNAME, factory));
             emptyEnvelope.declareNamespace("http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "wsse");
-            emptyEnvelope.declareNamespace("https://api.monopond.com/fax/soap/v2", "v2");
+            emptyEnvelope.declareNamespace(NAMESPACE, "v2");
 
             return emptyEnvelope;
         } catch (org.apache.axis2.databinding.ADBException e) {
@@ -27182,4 +27166,3 @@ public class ApiServiceStub extends org.apache.axis2.client.Stub {
 
 
 }
-   

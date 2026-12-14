@@ -1,30 +1,73 @@
-api-client-java
-===============
+# Monopond Fax API client for Java
 
-Monopond Fax API Java Client
+The Axis2 client supports `sendFax`, `faxStatus`, `pauseFax`, `resumeFax` and `stopFax`.
+It retains the original `com.monopond.api.fax.soap.v2` Java types and uses the SOAP
+v2.1 namespace on the wire. The [published WSDL](https://faxapi.monopond.com/api/fax/v2.1?wsdl)
+also describes document management, preview and newer optional fields that this stub
+does not expose. The original text guides and Ant project are historical.
 
-###Overview:
-* This is a SOAP Web Service client for Monopond Web Services built on top of Java.
-* Requires <a href="http://axis.apache.org/axis2/java/core/">Axis2</a> libraries.
-* Provides concrete classes that you can use to map values to requests and read responses.
-* This file was auto-generated from WSDL by the Apache Axis2 version: 1.6.2
+## Build and test
 
-#Building A Request
+Use JDK 17 or newer and Maven 3.9+. From the repository root, run
+
+```sh
+mvn clean package
+```
+
+Maven downloads dependencies on first use. The tests validate example request bodies
+against the [bundled WSDL](prod/prod/prod.wsdl) and run status lookups against a
+loopback fixture. No account is needed. With dependencies cached, run `mvn -o clean package`.
+The client JAR is in `target/`. Use `mvn install` for local Maven projects, then depend on
+`com.monopond:fax-api-client-java:2.1-SNAPSHOT` to include the required Axis2 libraries.
+
+Run [Client.main](prod/Client.java) with the Maven test classpath in your IDE to print a
+status request without contacting Monopond. Its individual sample methods make real
+requests if called.
+
+## Connect an application
+
+`new ApiServiceStub()` targets **production** at `https://faxapi.monopond.com/api/fax/v2.1`.
+The explicit endpoint constructor accepts a trusted SOAP address without `?wsdl`.
+For testing, use a separate HTTPS endpoint supplied for your account. Never substitute
+production for a missing test endpoint.
+
+The setup below constructs a client without making a request. Set `MONOPOND_ENDPOINT`
+explicitly and load credentials for a Fax API enabled account from your secret store or
+environment. Import `com.monopond.api.fax.soap.v2.ApiServiceStub` and
+`com.monopond.api.fax.soap.v2.ApiServiceStub.*` for the nested request and response types.
+Handle the checked exceptions in your application.
+
+```java
+String endpoint = System.getenv("MONOPOND_ENDPOINT");
+String username = System.getenv("MONOPOND_USERNAME");
+String password = System.getenv("MONOPOND_PASSWORD");
+if (endpoint == null || !endpoint.startsWith("https://") ||
+        username == null || username.isBlank() || password == null || password.isBlank()) {
+    throw new IllegalStateException("Configure a trusted HTTPS SOAP address and credentials.");
+}
+ApiServiceStub apiServiceStub = new ApiServiceStub(endpoint);
+try {
+    // Insert one operation below only when ready to contact the service.
+} finally {
+    apiServiceStub.cleanup();
+}
+```
+
+Supply a nonblank `MessageRef`, `SendRef` or `BroadcastRef` for status, pause, resume
+and stop operations. Replace sample references and destinations before use. Sending can
+incur charges. After a timeout, check the original reference before resubmitting.
 
 
-#SendFax
-###Description
+# SendFax
+### Description
 This is the core function in the API allowing you to send faxes on the platform. 
 
 Your specific faxing requirements will dictate which send request type below should be used. The two common use cases would be the sending of a single fax document to one destination and the sending of a single fax document to multiple destinations.
 
-###Sending a single fax:
+### Sending a single fax
 To send a fax to a single destination a request similar to the following example can be used:
 
 ```java
-//create a new instance of ApiServiceStub
-ApiServiceStub apiServiceStub = new ApiServiceStub();
-
 //create a new ApiFaxDocument
 ApiFaxDocument apiFaxDocument = new ApiFaxDocument();
 
@@ -37,7 +80,7 @@ documentsType0.addDocument(apiFaxDocument);
 //create a new fax message
 ApiFaxMessage apiFaxMessage = new ApiFaxMessage();
 apiFaxMessage.setMessageRef("test-1-1-1");
-apiFaxMessage.setSendTo("6011111111");
+apiFaxMessage.setSendTo("REPLACE_WITH_AUTHORIZED_DESTINATION");
 apiFaxMessage.setSendFrom("Test Fax");
 apiFaxMessage.setResolution(FaxResolution.normal);
 apiFaxMessage.setDocuments(documentsType0);
@@ -53,19 +96,12 @@ SendFaxRequestE sendFaxRequestE = new SendFaxRequestE();
 sendFaxRequestE.setSendFaxRequest(sendFaxRequest);
 
 //call the sendFax method
-SendFaxResponseE response = apiServiceStub.sendFax("myUsername",
-        "myPassword", sendFaxRequestE);
-System.out.println(response.getOMElement(null,
-        OMAbstractFactory.getOMFactory()).toStringWithConsume());
-}
+SendFaxResponseE response = apiServiceStub.sendFax(username, password, sendFaxRequestE);
 ```
 
-###Sending multiple faxes:
+### Sending multiple faxes
 To send faxes to multiple destinations a request similar to the following example can be used. Please note the addition of another “FaxMessage”:
 ```java
-//create a new instance of ApiServiceStub
-ApiServiceStub apiServiceStub = new ApiServiceStub();
-
 //create a new ApiFaxDocument
 ApiFaxDocument apiFaxDocument = new ApiFaxDocument();
 
@@ -78,13 +114,13 @@ documentsType0.addDocument(apiFaxDocument);
 //create your fax messages
 ApiFaxMessage apiFaxMessage1 = new ApiFaxMessage();
 apiFaxMessage1.setMessageRef("test-1-1-1");
-apiFaxMessage1.setSendTo("6011111111");
+apiFaxMessage1.setSendTo("REPLACE_WITH_AUTHORIZED_DESTINATION");
 apiFaxMessage1.setSendFrom("Test Fax");
 apiFaxMessage1.setResolution(FaxResolution.normal);
 apiFaxMessage1.setDocuments(documentsType0);
 ApiFaxMessage apiFaxMessage2 = new ApiFaxMessage();
-apiFaxMessage2.setMessageRef("test-1-1-1");
-apiFaxMessage2.setSendTo("6011111111");
+apiFaxMessage2.setMessageRef("test-1-1-2");
+apiFaxMessage2.setSendTo("REPLACE_WITH_SECOND_DESTINATION");
 apiFaxMessage2.setSendFrom("Test Fax");
 apiFaxMessage2.setResolution(FaxResolution.normal);
 apiFaxMessage2.setDocuments(documentsType0);
@@ -101,20 +137,14 @@ SendFaxRequestE sendFaxRequestE = new SendFaxRequestE();
 sendFaxRequestE.setSendFaxRequest(sendFaxRequest);
 
 //call the sendFax method
-SendFaxResponseE response = apiServiceStub.sendFax("myUsername",
-"myPassword", sendFaxRequestE);
-System.out.println(response.getOMElement(null,
-OMAbstractFactory.getOMFactory()).toStringWithConsume());
+SendFaxResponseE response = apiServiceStub.sendFax(username, password, sendFaxRequestE);
 ```
-###Sending faxes to multiple destinations with the same document (broadcasting):
+### Sending faxes to multiple destinations with the same document (broadcasting)
 To send the same fax content to multiple destinations (broadcasting) a request similar to the example below can be used.
 
 This method is recommended for broadcasting as it takes advantage of the multiple tiers in the send request. This eliminates the repeated parameters out of the individual fax message elements which are instead inherited from the parent send fax request. An example below shows “SendFrom” being used for both FaxMessages. While not shown in the example below further control can be achieved over individual fax elements to override the parameters set in the parent.
 
 ```java
-//create a new instance of ApiServiceStub
-ApiServiceStub apiServiceStub = new ApiServiceStub();
-
 //create a new ApiFaxDocument
 ApiFaxDocument apiFaxDocument = new ApiFaxDocument();
 
@@ -127,10 +157,10 @@ documentsType1.addDocument(apiFaxDocument);
 //create your fax messages
 ApiFaxMessage apiFaxMessage1 = new ApiFaxMessage();
 apiFaxMessage1.setMessageRef("test-1-1-1");
-apiFaxMessage1.setSendTo("6011111111");
+apiFaxMessage1.setSendTo("REPLACE_WITH_AUTHORIZED_DESTINATION");
 ApiFaxMessage apiFaxMessage2 = new ApiFaxMessage();
-apiFaxMessage2.setMessageRef("test-1-1-1");
-apiFaxMessage2.setSendTo("6011111111");
+apiFaxMessage2.setMessageRef("test-1-1-2");
+apiFaxMessage2.setSendTo("REPLACE_WITH_SECOND_DESTINATION");
 
 //add the two fax messages to faxMessagesType1
 FaxMessages_type1 faxMessagesType1 = new FaxMessages_type1();
@@ -148,15 +178,12 @@ SendFaxRequestE sendFaxRequestE = new SendFaxRequestE();
 sendFaxRequestE.setSendFaxRequest(sendFaxRequest);
 
 //call the sendFax method
-SendFaxResponseE response = apiServiceStub.sendFax("username",
-"password", sendFaxRequestE);
-System.out.println(response.getOMElement(null,
-OMAbstractFactory.getOMFactory()).toStringWithConsume());
+SendFaxResponseE response = apiServiceStub.sendFax(username, password, sendFaxRequestE);
 ```
 
 When sending multiple faxes in batch it is recommended to group them into requests of around 600 fax messages for optimal performance. If you are sending the same document to multiple destinations it is strongly advised to only attach the document once in the root of the send request rather than attaching a document for each destination.
 
-###sendFaxRequest Parameters:
+### sendFaxRequest Parameters
 **Name**|**Required**|**Type**|**Description**|**Default**
 -----|-----|-----|-----|-----
 **BroadcastRef**||String|Allows the user to tag all faxes in this request with a user-defined broadcastreference. These faxes can then be retrieved at a later point based on this reference.|
@@ -209,7 +236,7 @@ Represents a fax document to be sent through the system. Supported file types ar
 | **normal** | Normal standard resolution (98 scan lines per inch) |
 | **fine** | Fine resolution (196 scan lines per inch) |
 
-***Header Format:iff***
+***Header Format***
 Determines the format of the header line that is printed on the top of the transmitted fax message.
 This is set to **rom %from%, To %to%|%a %b %d %H:%M %Y”**y default which produces the following:
 
@@ -240,16 +267,16 @@ From TSID, To 61022221234 Mon Aug 28 15:32 2012 1 of 1
 
 TODO: The default value is set to: “From %from%, To %to%|%a %b %d %H:%M %Y”
 
-###Response
+### Response
 The response received from a `SendFaxRequest` matches the response you receive when calling the `FaxStatus` method call with a `send` verbosity level.
 
-###SOAP Faults
+### SOAP Faults
 This function will throw one of the following SOAP faults/exceptions if something went wrong:
 **InvalidArgumentsException, NoMessagesFoundException, DocumentContentTypeNotFoundException, or InternalServerException.**
 You can find more details on these faults [here](#section5).
 
-##FaxStatus
-###Description
+## FaxStatus
+### Description
 
 This function provides you with a method of retrieving the status, details and results of fax messages sent. While this is a legitimate method of retrieving results we strongly advise that you take advantage of our callback service, which will push these fax results to you as they are completed.
 
@@ -280,7 +307,7 @@ There are multiple levels of verbosity available in the request; these are expla
 | **results** |Includes the results from ***“send”*** along with the sending results of the fax messages. |
 | **all** | all Includes the results from both ***“details”*** and ***“results”*** along with some extra uncommon fields. |
 
-###Sending a faxStatus Request with “brief” verbosity:
+### Sending a faxStatus Request with “brief” verbosity
 
 ```java
 // Setup faxStatusRequest
@@ -292,11 +319,10 @@ FaxStatusRequestE faxStatusRequestE = new FaxStatusRequestE();
 faxStatusRequestE.setFaxStatusRequest(faxStatusRequest);
 
 // Call fax status method
-SendFaxResponseE response = apiServiceStub.faxStatus("username",
-"password", faxStatusRequestE);
+FaxStatusResponseE response = apiServiceStub.faxStatus(username, password, faxStatusRequestE);
 ```
 
-###Sending a faxStatus Request with “send” verbosity:
+### Sending a faxStatus Request with “send” verbosity
 
 ```java
 // Setup faxStatusRequest
@@ -308,11 +334,10 @@ FaxStatusRequestE faxStatusRequestE = new FaxStatusRequestE();
 faxStatusRequestE.setFaxStatusRequest(faxStatusRequest);
 
 // Call fax status method
-SendFaxResponseE response = apiServiceStub.faxStatus("username",
-"password", faxStatusRequestE);
+FaxStatusResponseE response = apiServiceStub.faxStatus(username, password, faxStatusRequestE);
 ```
 
-###Sending a faxStatus Request with “details” verbosity:
+### Sending a faxStatus Request with “details” verbosity
 
 ```java
 // Setup faxStatusRequest
@@ -324,11 +349,10 @@ FaxStatusRequestE faxStatusRequestE = new FaxStatusRequestE();
 faxStatusRequestE.setFaxStatusRequest(faxStatusRequest);
 
 // Call fax status method
-SendFaxResponseE response = apiServiceStub.faxStatus("username",
-"password", faxStatusRequestE);
+FaxStatusResponseE response = apiServiceStub.faxStatus(username, password, faxStatusRequestE);
 ```
 
-###Sending a faxStatus Request with “results” verbosity:
+### Sending a faxStatus Request with “results” verbosity
 
 ```java
 // Setup faxStatusRequest
@@ -340,10 +364,9 @@ FaxStatusRequestE faxStatusRequestE = new FaxStatusRequestE();
 faxStatusRequestE.setFaxStatusRequest(faxStatusRequest);
 
 // Call fax status method
-SendFaxResponseE response = apiServiceStub.faxStatus("username",
-"password", faxStatusRequestE);
+FaxStatusResponseE response = apiServiceStub.faxStatus(username, password, faxStatusRequestE);
 ```
-###Response
+### Response
 The response received depends entirely on the verbosity level specified.
 
 **FaxStatusResponse:**
@@ -442,22 +465,22 @@ Contains the total count of how many faxes ended in each result, as well as some
 | **FAX_NO_ANSWER** | No answer |
 | **FAX_UNKNOWN** | Unknown fax error |
 
-###SOAP Faults
+### SOAP Faults
 
 This function will throw one of the following SOAP faults/exceptions if something went wrong:
 
 **InvalidArgumentsException**, **NoMessagesFoundException**, or **InternalServerException**.
 You can find more details on these faults [here](#section5).
 
-##StopFax
+## StopFax
 
-###Description
+### Description
 Stops a fax message from sending. This fax message must either be paused, queued, starting or sending. Please note the fax cannot be stopped if the fax is currently in the process of being transmitted to the destination device.
 
 When making a stop request you must provide at least a `BroadcastRef`, `SendRef` or `MessageRef`. The function will also accept a combination of these to further narrow down the request.
 
-###Request
-####StopFaxRequest Parameters:
+### Request
+#### StopFaxRequest Parameters
 
 | Name | Required | Type | Description |
 | --- | --- | --- | --- | --- |
@@ -465,7 +488,7 @@ When making a stop request you must provide at least a `BroadcastRef`, `SendRef`
 | **SendRef** |  | *String* | User-defined send reference. |
 | **MessageRef** |  | *String* | User-defined message reference. |
 
-###StopFax Request limiting by BroadcastRef:
+### StopFax Request limiting by BroadcastRef
 ```java
 // Setup stopFaxRequest
 StopFaxRequest stopFaxRequest = new StopFaxRequest();
@@ -473,11 +496,10 @@ stopFaxRequest.setBroadcastRef("broadcast-ref-1");
 
 StopFaxRequestE stopFaxRequestE = new StopFaxRequestE();
 stopFaxRequestE.setStopFaxRequest(stopFaxRequest);
-SendFaxResponseE response = apiServiceStub.stopFax("username",
-"password", stopFaxRequestE);
+StopFaxResponseE response = apiServiceStub.stopFax(username, password, stopFaxRequestE);
 ```
 
-###StopFax Request limiting by SendRef:
+### StopFax Request limiting by SendRef
 
 ```java
 // Setup stopFaxRequest
@@ -486,11 +508,10 @@ stopFaxRequest.setSendRef("send-ref-1");
 
 StopFaxRequestE stopFaxRequestE = new StopFaxRequestE();
 stopFaxRequestE.setStopFaxRequest(stopFaxRequest);
-SendFaxResponseE response = apiServiceStub.stopFax("username",
-"password", stopFaxRequestE);
+StopFaxResponseE response = apiServiceStub.stopFax(username, password, stopFaxRequestE);
 ```
 
-###StopFax Request limiting by MessageRef:
+### StopFax Request limiting by MessageRef
 ```java
 // Setup stopFaxRequest
 StopFaxRequest stopFaxRequest = new StopFaxRequest();
@@ -498,28 +519,27 @@ stopFaxRequest.setMessageRef("message-ref-1");
 
 StopFaxRequestE stopFaxRequestE = new StopFaxRequestE();
 stopFaxRequestE.setStopFaxRequest(stopFaxRequest);
-SendFaxResponseE response = apiServiceStub.stopFax("username",
-"password", stopFaxRequestE);
+StopFaxResponseE response = apiServiceStub.stopFax(username, password, stopFaxRequestE);
 ```
 
 
-###Response
+### Response
 The response received from a `StopFaxRequest` is the same response you would receive when calling the `FaxStatus` method call with the `send` verbosity level.
 
-###SOAP Faults
+### SOAP Faults
 This function will throw one of the following SOAP faults/exceptions if something went wrong:
 
 **InvalidArgumentsException**, **NoMessagesFoundException**, or **InternalServerException**.
 You can find more details on these faults [here](#section5).
-##PauseFax
+## PauseFax
 
-###Description
+### Description
 Pauses a fax message before it starts transmitting. This fax message must either be queued, starting or sending. Please note the fax cannot be paused if the message is currently being transmitted to the destination device.
 
 When making a pause request, you must provide at least a `BroadcastRef`, `SendRef` or `MessageRef`. The function will also accept a combination of these to further narrow down the request. 
 
-###Request
-####PauseFaxRequest Parameters:
+### Request
+#### PauseFaxRequest Parameters
 | Name | Required | Type | Description |
 | --- | --- | --- | --- |
 | **BroadcastRef** | | *String* | User-defined broadcast reference. |
@@ -527,7 +547,7 @@ When making a pause request, you must provide at least a `BroadcastRef`, `SendRe
 | **MessageRef** | | *String* | User-defined message reference. |
 
 
-###PauseFax Request limiting by BroadcastRef:
+### PauseFax Request limiting by BroadcastRef
 ```java
 // Setup PauseFaxRequest
 PauseFaxRequest pauseFaxRequest = new PauseFaxRequest();
@@ -536,13 +556,10 @@ pauseFaxRequest.setBroadcastRef("broadcast-ref-1");
 PauseFaxRequestE pauseFaxRequestE = new PauseFaxRequestE();
 pauseFaxRequestE.setPauseFaxRequest(pauseFaxRequest);
 
-SendFaxResponseE response = apiServiceStub.pauseFax("username",
-"password", pauseFaxRequestE);
-System.out.println(response.getOMElement(null,
-OMAbstractFactory.getOMFactory()).toStringWithConsume());
+PauseFaxResponseE response = apiServiceStub.pauseFax(username, password, pauseFaxRequestE);
 ```
 
-###PauseFax Request limiting by SendRef:
+### PauseFax Request limiting by SendRef
 ```java
 // Setup PauseFaxRequest
 PauseFaxRequest pauseFaxRequest = new PauseFaxRequest();
@@ -551,12 +568,9 @@ pauseFaxRequest.setSendRef("send-ref-1");
 PauseFaxRequestE pauseFaxRequestE = new PauseFaxRequestE();
 pauseFaxRequestE.setPauseFaxRequest(pauseFaxRequest);
 
-SendFaxResponseE response = apiServiceStub.pauseFax("username",
-"password", pauseFaxRequestE);
-System.out.println(response.getOMElement(null,
-OMAbstractFactory.getOMFactory()).toStringWithConsume());
+PauseFaxResponseE response = apiServiceStub.pauseFax(username, password, pauseFaxRequestE);
 ```
-###PauseFax Request limiting by MessageRef:
+### PauseFax Request limiting by MessageRef
 ```java
 // TODO: Setup PauseFaxRequest
 PauseFaxRequest pauseFaxRequest = new PauseFaxRequest();
@@ -565,33 +579,30 @@ pauseFaxRequest.setMessageRef("message-ref-1");
 PauseFaxRequestE pauseFaxRequestE = new PauseFaxRequestE();
 pauseFaxRequestE.setPauseFaxRequest(pauseFaxRequest);
 
-SendFaxResponseE response = apiServiceStub.pauseFax("username",
-"username", pauseFaxRequestE);
-System.out.println(response.getOMElement(null,
-OMAbstractFactory.getOMFactory()).toStringWithConsume());
+PauseFaxResponseE response = apiServiceStub.pauseFax(username, password, pauseFaxRequestE);
 ```
 
-###Response
+### Response
 The response received from a `PauseFaxRequest` is the same response you would receive when calling the `FaxStatus` method call with the `send` verbosity level. 
 
-###SOAP Faults
+### SOAP Faults
 This function will throw one of the following SOAP faults/exceptions if something went wrong:
 **InvalidArgumentsException**, **NoMessagesFoundException**, or **InternalServerException**.
 You can find more details on these faults in [here](#section5).
 
-##ResumeFax
+## ResumeFax
 
 When making a resume request, you must provide at least a `BroadcastRef`, `SendRef` or `MessageRef`. The function will also accept a combination of these to further narrow down the request. 
 
-###Request
-####ResumeFaxRequest Parameters:
+### Request
+#### ResumeFaxRequest Parameters
 | Name | Required | Type | Description |
 | --- | --- | --- | --- |
 | **BroadcastRef** | | *String* | User-defined broadcast reference. |
 | **SendRef** | | *String* | User-defined send reference. |
 | **MessageRef** | | *String* | User-defined message reference. |
 
-###ResumeFax Request limiting by BroadcastRef:
+### ResumeFax Request limiting by BroadcastRef
 ```java
 // Setup ResumeFaxRequest
 ResumeFaxRequest resumeFaxRequest = new ResumeFaxRequest();
@@ -600,12 +611,9 @@ resumeFaxRequest.setBroadcastRef("broadcast-ref-1");
 ResumeFaxRequestE resumeFaxRequestE = new ResumeFaxRequestE();
 resumeFaxRequestE.setResumeFaxRequest(resumeFaxRequest);
 
-SendFaxResponseE response = apiServiceStub.resumeFax("username",
-"password", resumeFaxRequestE);
-System.out.println(response.getOMElement(null,
-OMAbstractFactory.getOMFactory()).toStringWithConsume());
+ResumeFaxResponseE response = apiServiceStub.resumeFax(username, password, resumeFaxRequestE);
 ```
-###ResumeFax Request limiting by SendRef:
+### ResumeFax Request limiting by SendRef
 ```java
 // Setup ResumeFaxRequest
 ResumeFaxRequest resumeFaxRequest = new ResumeFaxRequest();
@@ -614,12 +622,9 @@ resumeFaxRequest.setSendRef("send-ref-1");
 ResumeFaxRequestE resumeFaxRequestE = new ResumeFaxRequestE();
 resumeFaxRequestE.setResumeFaxRequest(resumeFaxRequest);
 
-SendFaxResponseE response = apiServiceStub.resumeFax("username",
-"password", resumeFaxRequestE);
-System.out.println(response.getOMElement(null,
-OMAbstractFactory.getOMFactory()).toStringWithConsume());
+ResumeFaxResponseE response = apiServiceStub.resumeFax(username, password, resumeFaxRequestE);
 ```
-###ResumeFax Request limiting by MessageRef:
+### ResumeFax Request limiting by MessageRef
 ```java
 // Setup ResumeFaxRequest
 ResumeFaxRequest resumeFaxRequest = new ResumeFaxRequest();
@@ -628,41 +633,37 @@ resumeFaxRequest.setMessageRef("message-ref-1");
 ResumeFaxRequestE resumeFaxRequestE = new ResumeFaxRequestE();
 resumeFaxRequestE.setResumeFaxRequest(resumeFaxRequest);
 
-SendFaxResponseE response =
-apiServiceStub.resumeFax("username", "password",
-resumeFaxRequestE);
-System.out.println(response.getOMElement(null,
-OMAbstractFactory.getOMFactory()).toStringWithConsume());
+ResumeFaxResponseE response = apiServiceStub.resumeFax(username, password, resumeFaxRequestE);
 ```
 
 
-###Response
+### Response
 The response received from a `ResumeFaxRequest` is the same response you would receive when calling the `FaxStatus` method call with the `send` verbosity level. 
 
-###SOAP Faults
+### SOAP Faults
 This function will throw one of the following SOAP faults/exceptions if something went wrong: **InvalidArgumentsException**, **NoMessagesFoundException**, or **InternalServerException**. 
 You can find more details on these faults [here](#section5).
 
 <a name="section5"></a> 
-#More Information
-##Exceptions/SOAP Faults
+# More Information
+## Exceptions/SOAP Faults
 If an error occurs during a request on the Monopond Fax API the service will throw a SOAP fault or exception. Each exception is listed in detail below. 
-###InvalidArgumentsException
+### InvalidArgumentsException
 One or more of the arguments passed in the request were invalid. Each element that failed validation is included in the fault details along with the reason for failure.
-###DocumentContentTypeNotFoundException
+### DocumentContentTypeNotFoundException
 There was an error while decoding the document provided; we were unable to determine its content type.
-###DocumentRefAlreadyExistsException
+### DocumentRefAlreadyExistsException
 There is already a document on your account with this DocumentRef.
-###DocumentContentTypeNotFoundException
+### DocumentContentTypeNotFoundException
 Content type could not be found for the document.
-###NoMessagesFoundException
+### NoMessagesFoundException
 Based on the references sent in the request no messages could be found that match the criteria.
-###InternalServerException
+### InternalServerException
 An unusual error occurred on the platform. If this error occurs please contact support for further instruction.
 
-##General Parameters and File Formatting
-###File Encoding
+## General Parameters and File Formatting
+### File Encoding
 All files are encoded in the Base64 encoding specified in RFC 2045 - MIME (Multipurpose Internet Mail Extensions). The Base64 encoding is designed to represent arbitrary sequences of octets in a form that need not be humanly readable. A 65-character subset ([A-Za-z0-9+/=]) of US-ASCII is used, enabling 6 bits to be represented per printable character. For more information see http://tools.ietf.org/html/rfc2045 and http://en.wikipedia.org/wiki/Base64
 
-###Dates
+### Dates
 Dates are always passed in ISO-8601 format with time zone. For example: “2012-07-17T19:27:23+08:00”
